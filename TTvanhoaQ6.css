@@ -1,0 +1,2978 @@
+:root {
+    --bg-cream: #fffdf7;
+    --bg-warm: #fdf5e2;
+    --red-primary: #b91c1c;
+    --red-dark: #881313;
+    --gold-accent: #d97706;
+    --gold-soft: #fef3c7;
+    --gold-border: rgba(217, 119, 6, 0.3);
+    --text-main: #291815;
+    --text-muted: #5c433d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    color: var(--text-main);
+    background: 
+        linear-gradient(rgba(255, 253, 248, 0.82), rgba(254, 246, 228, 0.86)),
+        url('img/bg2.png') no-repeat center center fixed;
+    background-size: cover;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Lớp tiện ích nhỏ */
+.mt-1 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-0 { margin-bottom: 0 !important; }
+
+/* Họa tiết nền Trống Đồng & Ánh nắng vàng ấm áp */
+.bg-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.warm-glow {
+    position: absolute;
+    top: -15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1100px;
+    height: 750px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.25) 0%, rgba(220, 38, 38, 0.06) 45%, transparent 70%);
+    border-radius: 50%;
+}
+
+.drum-pattern {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: 820px;
+    height: 820px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1.5px dashed rgba(217, 119, 6, 0.22);
+    box-shadow: 
+        0 0 0 45px rgba(217, 119, 6, 0.03),
+        0 0 0 90px rgba(185, 28, 28, 0.02);
+    animation: spinSlow 65s linear infinite;
+}
+
+.drum-pattern::before {
+    content: '';
+    position: absolute;
+    inset: 65px;
+    border-radius: 50%;
+    border: 2px dotted rgba(185, 28, 28, 0.16);
+}
+
+@keyframes spinSlow {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ========================================================
+1. TRANG BÌA MỞ ĐẦU (HERO BANNER ĐẦU TIÊN - LOGO LỚN)
+   ======================================================== */
+#hero-landing {
+    position: relative;
+    z-index: 15;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.4rem 4.5% 2rem;
+}
+
+.landing-top {
+    position: relative;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 0.5rem;
+}
+
+.landing-org-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo-large {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #f59e0b;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(185, 28, 28, 0.25);
+    flex-shrink: 0;
+}
+
+.logo-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.org-name-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.org-name-box .org-line-1 {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--red-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.org-name-box .org-line-2 {
+    font-size: 0.88rem;
+    font-weight: 900;
+    line-height: 1.35;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    padding-left: 0;
+}
+
+.landing-center-title {
+    flex: 0 1 auto;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 0;
+}
+
+.landing-center-title h2 {
+    font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+    font-size: clamp(1.5rem, 2.5vw, 3.0rem);
+    font-weight: 800;
+    color: var(--gold-accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    line-height: 1.25;
+    text-shadow: 0 2px 10px rgba(217, 119, 6, 0.15);
+}
+
+.landing-center-title h3 {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 700;
+    color: var(--red-dark);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    line-height: 1.25;
+    margin-top: 4px;
+}
+
+.hero-container {
+    max-width: 1240px;
+    width: 100%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 2.8rem;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef3c7;
+    border: 1px solid rgba(217, 119, 6, 0.4);
+    color: var(--red-dark);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+}
+
+.hero-big-title {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: clamp(2.5rem, 4.3vw, 3.85rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--red-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    margin-bottom: 0.65rem;
+    text-shadow: 0 4px 20px rgba(185, 28, 28, 0.12);
+}
+
+.hero-subtitle {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.65rem;
+    font-style: italic;
+    font-weight: 600;
+    color: #92400e;
+    margin-bottom: 1.2rem;
+}
+
+.hero-short-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin-bottom: 2rem;
+}
+
+.btn-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fffbeb;
+    border: 2px solid #f59e0b;
+    padding: 0.95rem 2.2rem;
+    border-radius: 50px;
+    font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(185, 28, 28, 0.32);
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-explore:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 36px rgba(185, 28, 28, 0.42);
+    filter: brightness(1.06);
+}
+
+.btn-explore .arrow-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-explore:hover .arrow-icon {
+    transform: translateX(5px);
+}
+
+.hero-visual {
+    position: relative;
+}
+
+.hero-image-frame {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 3px solid #f59e0b;
+    box-shadow: 0 25px 55px rgba(136, 19, 19, 0.22);
+    background: #fffbeb;
+}
+
+.hero-image-frame img {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.hero-image-frame:hover img {
+    transform: scale(1.04);
+}
+
+.floating-milestone-card {
+    position: absolute;
+    bottom: -18px;
+    left: -20px;
+    background: rgba(255, 253, 247, 0.96);
+    border: 1.5px solid #f59e0b;
+    border-left: 5px solid var(--red-primary);
+    padding: 1rem 1.35rem;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(41, 24, 21, 0.15);
+    max-width: 290px;
+}
+
+.floating-milestone-card strong {
+    display: block;
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.35rem;
+    color: var(--red-primary);
+}
+
+.floating-milestone-card span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    display: block;
+    margin-top: 2px;
+}
+
+.landing-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0.85;
+    margin-top: 1.5rem;
+}
+
+/* ========================================================
+2. KHÔNG GIAN NỘI DUNG BÊN TRONG (LOGO CHUẨN 54PX)
+   ======================================================== */
+#inner-app {
+    display: none;
+    opacity: 0;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 0.75rem 3.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 14px;
+    background: rgba(255, 253, 247, 0.96);
+    border-bottom: 2px solid rgba(217, 119, 6, 0.25);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(136, 19, 19, 0.06);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.logo-wrapper {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    min-height: 54px;
+    border-radius: 50%;
+    border: 2px solid #f59e0b;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.2);
+    flex-shrink: 0;
+}
+
+.logo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.brand-text h1 {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--red-dark);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.brand-text p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: nowrap;
+    background: #fef3c7;
+    padding: 4px;
+    border-radius: 50px;
+    border: 1px solid var(--gold-border);
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: #78350f;
+    padding: 0.45rem 0.78rem;
+    border-radius: 40px;
+    font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.tab-btn:hover {
+    color: var(--red-primary);
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fffbeb;
+    box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35);
+}
+
+main {
+    position: relative;
+    z-index: 10;
+    max-width: 1180px;
+    margin: 2rem auto;
+    padding: 0 20px 3rem;
+}
+
+.panel {
+    display: none;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--gold-border);
+    border-top: 4px solid var(--red-primary);
+    border-radius: 22px;
+    padding: 2.4rem;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(136, 19, 19, 0.08);
+}
+
+.panel.active {
+    display: block;
+}
+
+.badge-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    margin-bottom: 0.8rem;
+}
+
+.panel-title {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 2.25rem;
+    color: var(--red-dark);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.panel-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+}
+
+/* ========================================================
+3. HÀNH TRÌNH 30 NĂM
+   ======================================================== */
+.journey-nav-wrapper {
+    position: relative;
+    margin-bottom: 2rem;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(90deg, #fffbeb, #fef3c7, #fffbeb);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 16px;
+    overflow-x: auto;
+}
+
+.journey-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 860px;
+    position: relative;
+}
+
+.journey-track::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: rgba(185, 28, 28, 0.25);
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.year-step {
+    position: relative;
+    z-index: 2;
+    background: #fffdf9;
+    border: 1.5px solid #d97706;
+    color: var(--red-dark);
+    padding: 0.45rem 0.85rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.year-step:hover {
+    transform: translateY(-3px);
+    border-color: var(--red-primary);
+    background: #fef3c7;
+}
+
+.year-step.active {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fef08a;
+    border-color: #f59e0b;
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+}
+
+.journey-stage {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 2.2rem;
+    align-items: start;
+}
+
+.stage-year-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1rem;
+}
+
+.stage-big-year {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--red-primary);
+    line-height: 1;
+}
+
+.stage-year-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #d97706, transparent);
+}
+
+.stage-event-banner {
+    background: linear-gradient(135deg, #991b1b, #7f1d1d);
+    border: 1.5px solid #f59e0b;
+    color: #fef08a;
+    padding: 0.85rem 1.3rem;
+    border-radius: 10px;
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.3rem;
+}
+
+.stage-paragraphs p {
+    font-size: 0.96rem;
+    line-height: 1.85;
+    color: #291815;
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.stage-media-card {
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 12px 28px rgba(136, 19, 19, 0.12);
+}
+
+.stage-media-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.stage-media-caption {
+    margin-top: 12px;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: #3b2621;
+}
+
+.stage-media-source {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--red-dark);
+}
+
+.stage-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px dashed rgba(217, 119, 6, 0.35);
+}
+
+.stage-counter-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* ========================================================
+4. KHO VÀ HÌNH ẢNH (2 CHỦ ĐỀ LỚN + TRIỂN LÃM)
+   ======================================================== */
+.archive-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+    margin-bottom: 2rem;
+}
+
+.topic-banner-card {
+    position: relative;
+    border-radius: 22px;
+    padding: 2.2rem 2.3rem;
+    color: #fffdf9;
+    cursor: pointer;
+    overflow: hidden;
+    min-height: 255px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 14px 32px rgba(41, 24, 21, 0.16);
+    border: 2px solid transparent;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.topic-banner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 42px rgba(136, 19, 19, 0.24);
+}
+
+.topic-banner-card.active-topic {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25), 0 18px 38px rgba(136, 19, 19, 0.22);
+}
+
+.topic-card-01 {
+    background: linear-gradient(125deg, #7f1d1d 0%, #991b1b 55%, #b47b56 100%);
+}
+
+.topic-card-02 {
+    background: linear-gradient(125deg, #27322e 0%, #37433d 55%, #7c684c 100%);
+}
+
+.topic-decor-icon {
+    position: absolute;
+    top: 1.7rem;
+    right: 1.9rem;
+    font-size: 2.3rem;
+    color: rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+    line-height: 1;
+}
+
+.topic-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fde68a;
+    margin-bottom: 0.65rem;
+}
+
+.topic-main-heading {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 0.85rem;
+}
+
+.topic-summary {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: rgba(255, 253, 249, 0.9);
+    max-width: 92%;
+}
+
+.topic-footer-tags {
+    margin-top: 1.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #fef3c7;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.topic-footer-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ========================================================
+   4A. KHÔNG GIAN TRIỂN LÃM CHI TIẾT CHỦ ĐỀ 01
+   ======================================================== */
+.topic-01-showcase {
+    display: none;
+}
+
+.showcase-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1.5px dashed rgba(217, 119, 6, 0.35);
+}
+
+.showcase-hero-banner {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+    border: 1.5px solid #f59e0b;
+    border-top: 4px solid var(--red-primary);
+    border-radius: 20px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 12px 30px rgba(136, 19, 19, 0.08);
+}
+
+.showcase-hero-header {
+    text-align: center;
+    margin-bottom: 1.8rem;
+}
+
+.showcase-pill {
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 30px;
+    border: 1px solid #d97706;
+    background: #fffdf9;
+    color: var(--red-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+.showcase-hero-header h3 {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    color: var(--red-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.quotes-duo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.quote-portrait-card {
+    background: #ffffff;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-left: 5px solid var(--red-primary);
+    border-radius: 16px;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 8px 22px rgba(41, 24, 21, 0.06);
+}
+
+.portrait-badge-box {
+    width: 96px;
+    height: 112px;
+    border-radius: 14px;
+    border: 2px solid #f59e0b;
+    background: radial-gradient(circle at center, #dc2626 0%, #7f1d1d 100%);
+    padding: 4px;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(185, 28, 28, 0.28);
+    overflow: hidden;
+}
+
+.portrait-badge-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.quote-text-block blockquote {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--red-dark);
+    margin-bottom: 0.65rem;
+}
+
+.quote-text-block cite {
+    display: block;
+    font-style: italic;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.filter-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 1.6rem;
+    background: #fffbeb;
+    padding: 0.9rem 1.2rem;
+    border-radius: 14px;
+    border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-pill-btn {
+    background: #ffffff;
+    border: 1.5px solid rgba(217, 119, 6, 0.4);
+    color: var(--red-dark);
+    padding: 0.5rem 1.15rem;
+    border-radius: 30px;
+    font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filter-pill-btn:hover {
+    background: #fef3c7;
+}
+
+.filter-pill-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #291815;
+    border-color: #b45309;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+.filter-count-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.gallery-block {
+    margin-bottom: 2.2rem;
+}
+
+.section-sub-heading {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    padding-bottom: 0.55rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1.5px solid rgba(217, 119, 6, 0.3);
+}
+
+.carousel-stage {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2.5px solid #f59e0b;
+    background: #1c1917;
+    box-shadow: 0 16px 36px rgba(41, 24, 21, 0.16);
+}
+
+.carousel-stage img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    transition: opacity 0.35s ease;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid #f59e0b;
+    background: rgba(28, 25, 23, 0.78);
+    color: #fef3c7;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    z-index: 5;
+}
+
+.carousel-arrow:hover {
+    background: var(--red-primary);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-arrow.prev { left: 16px; }
+.carousel-arrow.next { right: 16px; }
+
+.carousel-zoom-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #f59e0b;
+    background: rgba(28, 25, 23, 0.78);
+    color: #fef3c7;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: 0.25s;
+}
+
+.carousel-zoom-btn:hover {
+    background: var(--red-primary);
+}
+
+.carousel-caption-bar {
+    background: #fffbeb;
+    padding: 1rem 1.4rem;
+    border-top: 1.5px solid #f59e0b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.carousel-caption-bar p {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--red-dark);
+}
+
+.carousel-caption-bar span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #92400e;
+    background: #fef3c7;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+/* ========================================================
+   4B. THẺ BÀI VIẾT (CHỦ ĐỀ 01 — ĐỒNG BỘ TÔNG ĐỎ VÀNG)
+   ======================================================== */
+#t01-section-article {
+    background: linear-gradient(145deg, #7f1d1d 0%, #881313 60%, #6b1111 100%);
+    border: 1.5px solid rgba(245, 158, 11, 0.35);
+    border-radius: 20px;
+    padding: 1.65rem 1.75rem 1.45rem;
+    box-shadow: 0 14px 32px rgba(41, 24, 21, 0.18);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+#t01-section-article .article-section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.4rem;
+}
+
+#t01-section-article .section-sub-heading {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+    font-weight: 700;
+    color: #fde68a;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+#t01-section-article .article-header-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(254, 230, 138, 0.28);
+}
+
+#t01-section-article .article-carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.article-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 2px 8px;
+}
+
+.doc-article-card {
+    background: #fffdf9;
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    box-shadow: 0 10px 26px rgba(24, 8, 8, 0.24);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.doc-article-card:hover {
+    transform: translateY(-5px);
+    border-color: #f59e0b;
+    box-shadow: 0 18px 36px rgba(24, 8, 8, 0.35);
+}
+
+.doc-card-cover {
+    position: relative;
+    height: 175px;
+    width: 100%;
+    background: #f2e6cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.22);
+}
+
+.doc-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.doc-article-card:hover .doc-card-cover img {
+    transform: scale(1.05);
+}
+
+.doc-card-cover svg {
+    width: 34px;
+    height: 34px;
+    stroke: #9c7b56;
+    transition: transform 0.3s ease, stroke 0.3s ease;
+}
+
+.doc-article-card:hover .doc-card-cover svg {
+    transform: scale(1.1);
+    stroke: var(--red-primary);
+}
+
+.doc-card-body {
+    padding: 1.45rem 1.4rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.doc-card-title {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--red-dark);
+    margin-bottom: 0.85rem;
+}
+
+.doc-card-author {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.3rem;
+}
+
+.doc-card-org {
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin-bottom: 0.55rem;
+}
+
+.doc-card-journal {
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #b45309;
+    margin-bottom: 1.35rem;
+}
+
+.doc-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--red-primary);
+    text-decoration: none;
+    margin-top: auto;
+    width: fit-content;
+    border-bottom: 1.5px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.doc-article-card:hover .doc-card-action {
+    border-bottom-color: var(--red-primary);
+    gap: 10px;
+}
+
+#t01-section-article .article-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    background: #fffdf9;
+    color: var(--red-dark);
+    font-size: 1.35rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(24, 8, 8, 0.28);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+#t01-section-article .article-nav-btn:hover {
+    background: var(--gold-soft);
+    color: var(--red-primary);
+    transform: translateY(-50%) scale(1.06);
+}
+
+#t01-section-article .article-prev {
+    left: -15px;
+}
+
+#t01-section-article .article-next {
+    right: -15px;
+}
+
+#t01-section-article .article-scrollbar-track {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1.15rem;
+    padding: 0 2px;
+}
+
+#t01-section-article .article-scrollbar-arrow {
+    font-size: 0.65rem;
+    color: rgba(254, 230, 138, 0.65);
+    user-select: none;
+}
+
+#t01-section-article .article-scrollbar-rail {
+    position: relative;
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 253, 247, 0.16);
+    overflow: hidden;
+}
+
+#t01-section-article .article-scrollbar-thumb {
+    position: relative;
+    height: 100%;
+    width: 65%;
+    min-width: 48px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.55);
+    transition: width 0.25s ease, transform 0.25s ease;
+}
+
+/* ========================================================
+   4C. KHÔNG GIAN TRIỂN LÃM CHI TIẾT CHỦ ĐỀ 02 (TIẾP NỐI KHÁT VỌNG)
+   ======================================================== */
+.topic-02-showcase {
+    display: none;
+}
+
+.manuscript-split {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2.2rem;
+    align-items: center;
+}
+
+.manuscript-frame {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 28px rgba(185, 28, 28, 0.14);
+}
+
+.manuscript-frame img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+}
+
+.manuscript-note {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    text-align: center;
+    font-style: italic;
+}
+
+.manuscript-quote-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.teaching-poem {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--red-dark);
+    margin-bottom: 0.6rem;
+}
+
+.teaching-poem .indent-1 {
+    display: inline-block;
+    padding-left: 2.4rem;
+}
+
+.teaching-poem .indent-2 {
+    display: inline-block;
+    padding-left: 3.8rem;
+}
+
+.teaching-dots {
+    letter-spacing: 3px;
+    color: var(--gold-accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.teaching-source {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 1.3rem;
+}
+
+.continuation-manifesto {
+    background: #ffffff;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-left: 4px solid var(--red-primary);
+    padding: 1.1rem 1.3rem;
+    border-radius: 0 14px 14px 0;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: var(--text-main);
+}
+
+.t02-subtabs-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+/* ========================================================
+   4D. BỐ CỤC TRIỂN LÃM ẢNH: BÁC HỒ VỚI THIẾU NHI
+   ======================================================== */
+.kids-gallery-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.kids-gallery-header {
+    text-align: center;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid rgba(217, 119, 6, 0.35);
+    border-radius: 20px;
+    padding: 1.6rem 1.4rem;
+}
+
+.kids-badge {
+    display: inline-block;
+    background: #991b1b;
+    color: #fef08a;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid #f59e0b;
+    margin-bottom: 0.65rem;
+}
+
+.kids-main-title {
+    font-family: 'Lora', 'Times New Roman', Georgia, serif !important;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #881313;
+    margin: 0 0 0.45rem 0;
+    letter-spacing: 0.2px;
+}
+
+.kids-sub-desc {
+    color: #57534e;
+    font-size: 0.94rem;
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* KHUNG TRÌNH CHIẾU LỚN */
+.kids-stage-card {
+    background: #fffdf7;
+    border: 2px solid #f59e0b;
+    border-radius: 22px;
+    padding: 1.25rem;
+    box-shadow: 0 14px 34px rgba(136, 19, 19, 0.12);
+}
+
+.kids-stage-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.kids-counter-pill {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+}
+
+.kids-stage-tools {
+    display: flex;
+    gap: 0.55rem;
+}
+
+.kids-tool-btn {
+    background: #ffffff;
+    border: 1.5px solid rgba(180, 83, 9, 0.4);
+    color: #78350f;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.kids-tool-btn:hover,
+.kids-tool-btn.active {
+    background: #991b1b;
+    color: #fffbeb;
+    border-color: #f59e0b;
+}
+
+.kids-stage-viewport {
+    position: relative;
+    background: linear-gradient(180deg, #fdf2f8 0%, #fffbeb 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(217, 119, 6, 0.25);
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+}
+
+.kids-stage-viewport img {
+    max-width: 100%;
+    max-height: 540px;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(41, 24, 21, 0.16);
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
+}
+
+.kids-nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(153, 27, 27, 0.9);
+    color: #fef08a;
+    border: 2px solid #f59e0b;
+    font-size: 1.15rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, background 0.2s ease;
+    z-index: 5;
+}
+
+.kids-nav-arrow:hover {
+    background: #7f1d1d;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.kids-nav-arrow.prev { left: 16px; }
+.kids-nav-arrow.next { right: 16px; }
+
+.kids-stage-footer {
+    text-align: center;
+    padding: 1rem 0.5rem 0.2rem;
+}
+
+.kids-stage-footer h4 {
+    color: #881313;
+    font-size: 1.12rem;
+    margin: 0 0 0.3rem 0;
+}
+
+.kids-stage-footer p {
+    color: #57534e;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* LƯỚI 9 ẢNH / TRANG */
+.kids-grid-section {
+    background: #fffdf7;
+    border: 1.5px solid rgba(217, 119, 6, 0.3);
+    border-radius: 20px;
+    padding: 1.35rem;
+}
+
+.kids-grid-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed rgba(217, 119, 6, 0.35);
+    color: #78350f;
+    font-size: 0.95rem;
+}
+
+.kids-thumbs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+}
+
+.kids-thumb-card {
+    background: #ffffff;
+    border: 2px solid rgba(217, 119, 6, 0.25);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.kids-thumb-card:hover {
+    transform: translateY(-4px);
+    border-color: #d97706;
+    box-shadow: 0 10px 22px rgba(136, 19, 19, 0.14);
+}
+
+.kids-thumb-card.active {
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+}
+
+.kids-thumb-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #fdf2f8;
+    overflow: hidden;
+}
+
+.kids-thumb-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.kids-thumb-num {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(153, 27, 27, 0.92);
+    color: #fef08a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #f59e0b;
+}
+
+.kids-thumb-title {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #291815;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* PHÂN TRANG */
+.kids-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.35rem;
+}
+
+/* ========================================================
+5. TỦ SÁCH ĐIỆN TỬ HỒ CHÍ MINH (BANNER, BÌA SÁCH 3D & KỆ SÁCH)
+   ======================================================== */
+.ebook-hero-image-banner {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 16px 38px rgba(136, 19, 19, 0.16);
+    margin-bottom: 2rem;
+    background: #881313;
+}
+
+.ebook-hero-image-banner img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+.ebook-featured-banner {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    border-left: 6px solid var(--red-primary);
+    border-radius: 22px;
+    padding: 2.2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2.4rem;
+    align-items: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 16px 38px rgba(136, 19, 19, 0.11);
+}
+
+.ebook-card-cover-stage {
+    position: relative;
+    background: linear-gradient(180deg, #fdf6e3 0%, #f3e4c3 78%, #e2cca2 100%);
+    border-radius: 14px;
+    padding: 1.5rem 2.8rem 1.7rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(217, 119, 6, 0.25);
+    perspective: 1100px;
+    overflow: hidden;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ebook-card-cover-stage::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    background: linear-gradient(180deg, rgba(180, 83, 9, 0.14), rgba(146, 64, 14, 0.28));
+    border-top: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.book-3d-cover,
+.book-real-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 2.85;
+    border-radius: 4px 12px 12px 4px;
+    transform-style: preserve-3d;
+    transform: rotateY(-6deg) rotateX(1deg);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    overflow: hidden;
+    background: linear-gradient(145deg, #991b1b 0%, #7f1d1d 65%, #5c1212 100%);
+    box-shadow:
+        -10px 14px 22px rgba(41, 24, 21, 0.32),
+        2px 0 0 #f8fafc,
+        4px 1px 0 #cbd5e1,
+        6px 2px 0 #f1f5f9,
+        8px 3px 0 #94a3b8,
+        10px 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.book-3d-cover {
+    padding: 14px 14px 14px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fef3c7;
+}
+
+.book-real-cover img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 3px 11px 11px 3px;
+    background: transparent;
+}
+
+.book-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 18px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.48) 0%,
+        rgba(255, 255, 255, 0.28) 28%,
+        rgba(0, 0, 0, 0.22) 55%,
+        rgba(255, 255, 255, 0.35) 75%,
+        rgba(0, 0, 0, 0.35) 88%,
+        transparent 100%
+    );
+}
+
+.book-real-cover::after,
+.book-3d-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.06) 38%,
+        rgba(255, 255, 255, 0) 52%,
+        rgba(0, 0, 0, 0.14) 100%
+    );
+    transition: opacity 0.35s ease;
+}
+
+.book-real-cover::before {
+    content: '';
+    position: absolute;
+    inset: 7px 7px 7px 19px;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 2px 8px 8px 2px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.book-inner-frame {
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    border-radius: 4px 10px 10px 4px;
+    height: 100%;
+    padding: 1.1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.book-star {
+    color: #fbbf24;
+    font-size: 1.1rem;
+    margin-bottom: 0.45rem;
+}
+
+.book-kicker {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fde68a;
+    margin-bottom: 0.5rem;
+}
+
+.book-cover-name {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    line-height: 1.22;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.book-cover-divider {
+    width: 36px;
+    height: 1.5px;
+    background: #fbbf24;
+    margin: 0.7rem auto;
+}
+
+.book-cover-author {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #fef3c7;
+    opacity: 0.92;
+}
+
+.cover-red-gold {
+    background: linear-gradient(145deg, #991b1b 0%, #7f1d1d 60%, #450a0a 100%);
+}
+
+.ebook-highlight-pill {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--red-dark);
+    background: #ffffff;
+    border: 1px solid rgba(217, 119, 6, 0.45);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 0.7rem;
+}
+
+.ebook-featured-info h3 {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    line-height: 1.25;
+    margin-bottom: 0.7rem;
+}
+
+.ebook-featured-info p {
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.ebook-meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 1.3rem;
+}
+
+.ebook-featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ebook-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: #fffbeb;
+    padding: 0.9rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    margin-bottom: 1.8rem;
+}
+
+.ebook-search-box input {
+    padding: 0.55rem 1rem;
+    border-radius: 30px;
+    border: 1.5px solid rgba(217, 119, 6, 0.45);
+    background: #ffffff;
+    font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+    font-size: 0.84rem;
+    color: var(--text-main);
+    min-width: 250px;
+    outline: none;
+    transition: border-color 0.25s;
+}
+
+.ebook-search-box input:focus {
+    border-color: var(--red-primary);
+}
+
+.ebook-shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+}
+
+.ebook-card {
+    background: #fffdf9;
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-radius: 18px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 26px rgba(41, 24, 21, 0.07);
+    transition: all 0.3s ease;
+}
+
+.ebook-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red-primary);
+    box-shadow: 0 18px 36px rgba(136, 19, 19, 0.15);
+}
+
+.ebook-card:hover .book-3d-cover,
+.ebook-card:hover .book-real-cover {
+    transform: rotateY(-16deg) rotateX(3deg) translateY(-5px) scale(1.03);
+    box-shadow:
+        -16px 22px 30px rgba(41, 24, 21, 0.38),
+        2px 0 0 #f8fafc,
+        4px 1px 0 #cbd5e1,
+        6px 2px 0 #f1f5f9,
+        8px 3px 0 #94a3b8,
+        14px 10px 20px rgba(0, 0, 0, 0.26);
+}
+
+.ebook-card-cat {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #b45309;
+    margin-bottom: 4px;
+}
+
+.ebook-card-title {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    line-height: 1.3;
+    margin-bottom: 0.45rem;
+}
+
+.ebook-card-desc {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+
+.ebook-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(217, 119, 6, 0.35);
+}
+
+/* ========================================================
+6. TAB PODCAST (TRÌNH PHÁT, DANH SÁCH & PHÂN TRANG)
+   ======================================================== */
+.podcast-player-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+    border: 2px solid #f59e0b;
+    border-left: 6px solid var(--red-primary);
+    border-radius: 20px;
+    padding: 1.8rem 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.2rem;
+    box-shadow: 0 14px 34px rgba(136, 19, 19, 0.1);
+}
+
+.podcast-disc-box {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 4px solid var(--red-primary);
+    box-shadow: 0 0 0 4px #f59e0b, 0 10px 25px rgba(185, 28, 28, 0.28);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #fff;
+    animation: spinDisc 16s linear infinite;
+    animation-play-state: paused;
+}
+
+.podcast-disc-box.playing {
+    animation-play-state: running;
+}
+
+.podcast-disc-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.disc-center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fffdf7;
+    border: 3px solid var(--red-dark);
+}
+
+@keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.podcast-player-info {
+    flex: 1;
+}
+
+.podcast-ep-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--red-dark);
+    background: #ffffff;
+    border: 1px solid rgba(217, 119, 6, 0.45);
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 0.55rem;
+}
+
+.podcast-player-info h3 {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    line-height: 1.28;
+    margin-bottom: 0.45rem;
+}
+
+.podcast-ep-summary {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.podcast-progress-wrap {
+    margin-bottom: 1rem;
+}
+
+.podcast-progress-wrap input[type="range"] {
+    width: 100%;
+    accent-color: var(--red-primary);
+    cursor: pointer;
+    height: 6px;
+}
+
+.podcast-time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #78350f;
+    margin-top: 4px;
+}
+
+.podcast-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.podcast-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1.5px solid rgba(217, 119, 6, 0.3);
+}
+
+.podcast-list-header .section-sub-heading {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.podcast-page-indicator {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #92400e;
+    background: #fef3c7;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.podcast-episodes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+}
+
+.podcast-ep-item {
+    background: #fffdf9;
+    border: 1.5px solid rgba(217, 119, 6, 0.3);
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.podcast-ep-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--red-primary);
+    box-shadow: 0 10px 24px rgba(136, 19, 19, 0.1);
+}
+
+.podcast-ep-item.active-ep {
+    background: #fffbeb;
+    border-color: var(--red-primary);
+    border-left: 5px solid var(--red-primary);
+}
+
+.ep-item-meta {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #b45309;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.ep-item-title {
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    line-height: 1.35;
+    margin-bottom: 4px;
+}
+
+.ep-item-duration {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.ep-play-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.podcast-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px dashed rgba(217, 119, 6, 0.35);
+}
+
+.page-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(217, 119, 6, 0.4);
+    background: #fffdf9;
+    color: var(--red-dark);
+    font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-btn:hover:not(:disabled) {
+    background: #fef3c7;
+    border-color: var(--red-primary);
+    transform: translateY(-2px);
+}
+
+.page-btn.active {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fffbeb;
+    border-color: #f59e0b;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+}
+
+.page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ========================================================
+7. LAYOUT LƯỚI CHUNG & CÁC THẺ NỘI DUNG
+   ======================================================== */
+.split-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.4rem;
+}
+
+.text-body {
+    line-height: 1.8;
+    font-size: 0.96rem;
+    color: #3b2621;
+    margin-bottom: 1.1rem;
+}
+
+.quote-frame {
+    margin: 1.4rem 0;
+    padding: 1.2rem 1.5rem;
+    background: linear-gradient(90deg, #fef3c7, #fffbeb);
+    border-left: 4px solid var(--red-primary);
+    border-radius: 0 14px 14px 0;
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--red-dark);
+}
+
+.hero-photo-box {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 12px 28px rgba(136, 19, 19, 0.14);
+    background: #fffbeb;
+    margin-bottom: 1.2rem;
+}
+
+.hero-photo-box img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-caption {
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: var(--red-dark);
+    font-weight: 600;
+    text-align: center;
+    background: #fef3c7;
+    border-top: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.heritage-card {
+    background: linear-gradient(165deg, #ffffff, #fffbeb);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(180, 83, 9, 0.06);
+}
+
+.heritage-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--red-primary);
+    box-shadow: 0 14px 28px rgba(185, 28, 28, 0.14);
+}
+
+.card-img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.card-body {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.heritage-card h3 {
+    color: var(--red-dark);
+    font-size: 1.06rem;
+    margin-bottom: 0.55rem;
+}
+
+.heritage-card p {
+    color: #4a3530;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+.card-divider {
+    border-color: var(--gold-border);
+    margin: 10px 0 14px;
+}
+
+.narration-text {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #3b2621;
+}
+
+.speech-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.stat-item {
+    background: #fef3c7;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 12px;
+    padding: 0.85rem 0.5rem;
+    text-align: center;
+}
+
+.stat-item strong {
+    display: block;
+    font-family: 'Lora', 'Times New Roman', Times, serif;
+    font-size: 1.5rem;
+    color: var(--red-primary);
+}
+
+.stat-item span {
+    font-size: 0.76rem;
+    color: #78350f;
+    font-weight: 600;
+}
+
+.btn-red {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fffbeb;
+    border: 1px solid #f59e0b;
+    padding: 0.58rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: 0.25s;
+    width: fit-content;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+}
+
+.btn-red:hover {
+    transform: scale(1.03);
+    filter: brightness(1.08);
+}
+
+.btn-outline {
+    background: #fff;
+    color: var(--red-dark);
+    border: 1.5px solid var(--red-primary);
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-outline:hover {
+    background: #fef2f2;
+}
+
+.video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 12px 30px rgba(136, 19, 19, 0.15);
+    background: #000;
+}
+
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ========================================================
+8. LIGHTBOX ẢNH
+   ======================================================== */
+.lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(20, 12, 10, 0.88);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.lightbox-overlay.open {
+    display: flex;
+}
+
+.lightbox-inner {
+    max-width: 960px;
+    width: 100%;
+    text-align: center;
+}
+
+.lightbox-inner img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 14px;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-inner p {
+    color: #fef3c7;
+    margin-top: 12px;
+    font-size: 0.95rem;
+}
+
+/* ========================================================
+9. RESPONSIVE
+   ======================================================== */
+@media (max-width: 1180px) {
+    .landing-top {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 16px;
+    }
+    .landing-center-title {
+        margin-left: 0;
+        align-items: center;
+        text-align: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 960px) {
+    .article-cards-grid,
+    .ebook-shelf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #t01-section-article .article-prev {
+        left: -10px;
+    }
+    #t01-section-article .article-next {
+        right: -10px;
+    }
+    .south-split-board {
+        grid-template-columns: 1fr;
+    }
+    .south-art-matting {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-container,
+    .split-2,
+    .journey-stage,
+    .archive-topics-grid,
+    .quotes-duo-grid,
+    .manuscript-split,
+    .ebook-featured-banner,
+    .podcast-episodes-grid {
+        grid-template-columns: 1fr;
+    }
+    .kids-thumbs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ebook-featured-banner {
+        text-align: center;
+    }
+    .ebook-featured-cover {
+        max-width: 210px;
+        margin: 0 auto;
+    }
+    .ebook-meta-tags,
+    .ebook-featured-actions {
+        justify-content: center;
+    }
+    .podcast-player-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .podcast-controls {
+        justify-content: center;
+    }
+    .hero-image-frame img { height: 280px; }
+    .floating-milestone-card { position: static; margin-top: 12px; max-width: 100%; }
+    .panel { padding: 1.5rem; }
+    .org-name-box .org-line-1, .org-name-box .org-line-2 { white-space: normal; padding-left: 0; }
+    .quote-portrait-card { flex-direction: column; text-align: center; }
+    .carousel-stage img { height: 270px; }
+}
+
+@media (max-width: 640px) {
+    #t01-section-article {
+        padding: 1.25rem 1rem 1.15rem;
+    }
+    .article-cards-grid,
+    .ebook-shelf-grid,
+    .kids-thumbs-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .kids-stage-viewport {
+        min-height: 260px;
+    }
+    #t01-section-article .article-prev {
+        left: 6px;
+    }
+    #t01-section-article .article-next {
+        right: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-big-title {
+        font-size: 2.1rem;
+        white-space: normal;
+    }
+    .ebook-hero-image-banner img {
+        max-height: 200px;
+    }
+}
+
+/* ========================================================
+10. FONT CHỮ TIÊU ĐỀ TRIỂN LÃM (CHUẨN DẤU TIẾNG VIỆT)
+   ======================================================== */
+#topic-02-showcase h1,
+#topic-02-showcase h2,
+#topic-02-showcase h3,
+.kids-main-title {
+    font-family: 'Lora', 'Times New Roman', Georgia, serif !important;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* ========================================================
+11. BỐ CỤC TRIỂN LÃM CHIA ĐÔI: BÁC HỒ VỚI MIỀN NAM
+   ======================================================== */
+.south-exhibition-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.south-exhibition-header {
+    text-align: center;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid rgba(217, 119, 6, 0.35);
+    border-radius: 20px;
+    padding: 1.5rem 1.4rem;
+}
+
+.south-split-board {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 1.6rem;
+    background: linear-gradient(145deg, #fffdf7 0%, #fef9ec 100%);
+    border: 2px solid #f59e0b;
+    border-top: 5px solid var(--red-primary);
+    border-radius: 22px;
+    padding: 1.5rem;
+    box-shadow: 0 16px 38px rgba(136, 19, 19, 0.12);
+    align-items: stretch;
+}
+
+/* Cột trái: Khung tranh bảo tàng */
+.south-art-frame-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(160deg, #7f1d1d 0%, #5c1212 100%);
+    border: 2px solid #d97706;
+    border-radius: 18px;
+    padding: 1.1rem;
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
+}
+
+.south-art-matting {
+    position: relative;
+    flex: 1;
+    min-height: 440px;
+    background: #fffdf9;
+    border: 6px solid #f3e4c3;
+    outline: 1.5px solid #d97706;
+    border-radius: 10px;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.south-art-matting img {
+    max-width: 100%;
+    max-height: 460px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.south-art-matting img:hover {
+    transform: scale(1.015);
+}
+
+.south-float-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(136, 19, 19, 0.88);
+    color: #fef08a;
+    border: 1.5px solid #f59e0b;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 4;
+}
+
+.south-float-arrow:hover {
+    background: #b91c1c;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.south-float-arrow.prev { left: 12px; }
+.south-float-arrow.next { right: 12px; }
+
+.south-zoom-pill {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(41, 24, 21, 0.82);
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.south-zoom-pill:hover {
+    background: var(--red-primary);
+}
+
+.south-frame-plaques {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.85rem;
+    padding: 0 0.25rem;
+}
+
+.south-plaque-index {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #291815;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+.south-plaque-hint {
+    font-size: 0.78rem;
+    color: #fde68a;
+    font-style: italic;
+}
+
+/* Cột phải: Bảng thuyết minh + Lưới thu nhỏ 3x3 */
+.south-curator-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.1rem;
+}
+
+.south-curator-story {
+    background: #ffffff;
+    border: 1.5px solid rgba(217, 119, 6, 0.35);
+    border-left: 5px solid var(--red-primary);
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem;
+    box-shadow: 0 6px 18px rgba(41, 24, 21, 0.05);
+}
+
+.south-curator-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #b45309;
+    margin-bottom: 0.35rem;
+}
+
+.south-curator-story h4 {
+    font-family: 'Lora', 'Times New Roman', Georgia, serif !important;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    margin-bottom: 0.45rem;
+    line-height: 1.35;
+}
+
+.south-curator-story p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.south-curator-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.south-selector-box {
+    background: #fffbeb;
+    border: 1.5px solid rgba(217, 119, 6, 0.35);
+    border-radius: 16px;
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.south-selector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed rgba(217, 119, 6, 0.4);
+}
+
+.south-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.south-mini-thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(217, 119, 6, 0.3);
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.south-mini-thumb:hover {
+    transform: translateY(-2px);
+    border-color: #d97706;
+}
+
+.south-mini-thumb.active {
+    border-color: var(--red-primary);
+    box-shadow: 0 0 0 2.5px rgba(245, 158, 11, 0.65);
+}
+
+.south-mini-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.south-mini-badge {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background: rgba(136, 19, 19, 0.9);
+    color: #fef08a;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+
+.south-mini-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.85rem;
+}
+
+.south-mini-pagination .page-btn {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.78rem;
+    border-radius: 8px;
+
+    /* Khung chứa 2 nút chuyển chuyên đề Chủ đề 02 */
+.t02-subtabs-bar {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.5rem;
+    margin: 1.75rem auto 2.25rem;
+    max-width: 820px;
+    padding: 0.65rem;
+    background: linear-gradient(180deg, #fffdf9 0%, #fef5e7 100%);
+    border: 1.5px solid #f3d5a5;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(139, 30, 30, 0.08);
+}
+
+/* Thiết kế từng nút to, rõ và sang trọng */
+.t02-subtabs-bar .filter-pill-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 82px;
+    padding: 1rem 1.75rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #7f1d1d;
+    background: #ffffff;
+    border: 2px solid #e7c697;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 4px 12px rgba(127, 29, 29, 0.05);
+}
+
+/* Dòng phụ nhỏ bên dưới tiêu đề nút */
+.t02-subtabs-bar .filter-pill-btn .subtab-meta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #92400e;
+    opacity: 0.85;
+    transition: color 0.25s ease;
+}
+
+/* Hiệu ứng khi di chuột vào */
+.t02-subtabs-bar .filter-pill-btn:hover {
+    transform: translateY(-3px);
+    border-color: #d97706;
+    background: #fffbeb;
+    box-shadow: 0 10px 20px rgba(217, 119, 6, 0.16);
+}
+
+/* Trạng thái nút đang được chọn (Active) */
+.t02-subtabs-bar .filter-pill-btn.active {
+    color: #fffbeb;
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 55%, #b45309 100%);
+    border-color: #f59e0b;
+    box-shadow: 0 10px 24px rgba(153, 27, 27, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.t02-subtabs-bar .filter-pill-btn.active .subtab-meta {
+    color: #fde68a;
+    opacity: 1;
+}
+
+/* Tự động xếp dọc trên màn hình điện thoại */
+@media (max-width: 640px) {
+    .t02-subtabs-bar {
+        flex-direction: column;
+        gap: 0.85rem;
+        padding: 0.75rem;
+    }
+    .t02-subtabs-bar .filter-pill-btn {
+        min-height: 68px;
+        font-size: 1.08rem;
+    }
+}
+
+
+}

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Không Gian Văn Hóa Hồ Chí Minh — Bến Nhà Rồng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="TTvanhoaQ6.css">
+    <link rel="icon" type="image/png" href="img/logowed.png" />
+</head>
+<body>
+
+    <!-- ========================================================
+1. TRANG BÌA MỞ ĐẦU (BANNER ĐẦU TIÊN - LOGO PHÓNG TO)
+         ======================================================== -->
+    <section id="hero-landing">
+        <div class="hero-bg-layer" aria-hidden="true"></div>
+
+        <div class="landing-top">
+            <!-- Góc trên bên trái: Logo phóng to + Tên Trung tâm -->
+            <div class="landing-org-left">
+                <div class="logo-large">
+                    <img src="img/logo.jpg" alt="Logo Trung Tâm" onerror="this.src='https://placehold.co/220x220/b91c1c/fef08a?text=LOGO'">
+                </div>
+                <div class="org-name-box">
+                    <span class="org-line-1">Thư Viện Phú Lâm</span>
+                </div>
+            </div>
+
+            <!-- Góc trên bên phải: 2 dòng chữ phóng to, căn giữa theo nhau -->
+            <div class="landing-center-title">
+                <h2>Không Gian Văn Hóa Hồ Chí Minh</h2>
+                <h3> </h3>
+            </div>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">★ Di Tích Lịch Sử Quốc Gia • TP. Hồ Chí Minh</div>
+                <h1 class="hero-big-title">BẾN NHÀ RỒNG</h1>
+                <div class="hero-subtitle">Nơi khởi nguồn hành trình 30 năm tìm đường cứu nước</div>
+                <p class="hero-short-desc">
+                    Từ bến cảng lịch sử bên dòng sông Sài Gòn ngày 05/06/1911, người thanh niên yêu nước Nguyễn Tất Thành đã ra đi tìm con đường giải phóng dân tộc, mở ra trang sử vàng chói lọi cho đất nước Việt Nam.
+                </p>
+                <button class="btn-explore" onclick="enterMuseum()">
+                    <span>Khám Phá Ngay</span>
+                    <span class="arrow-icon">→</span>
+                </button>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-frame">
+                    <img src="img/trangchu.jpg" alt="Bến Nhà Rồng - Bảo tàng Hồ Chí Minh">
+                </div>
+                <div class="floating-milestone-card">
+                    <strong>Bến Nhà Rồng • 1911</strong>
+                    <span>Khởi nguồn khát vọng độc lập, tự do của dân tộc Việt Nam bên dòng sông Sài Gòn.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="landing-footer">
+            Trung Tâm Cung Ứng Dịch Vụ Công Phường Phú Lâm • 170 Kinh Dương Vương, Phường Phú Lâm
+        </div>
+    </section>
+
+    <!-- ========================================================
+2. NỘI DUNG BÊN TRONG SAU KHI BẤM NÚT KHÁM PHÁ (LOGO NHỎ GỌN)
+         ======================================================== -->
+    <div id="inner-app">
+        <header>
+            <div class="brand" onclick="backToBanner()" title="Quay lại trang Chủ">
+                <div class="logo-wrapper">
+                    <img src="img/logo.jpg" alt="Logo Không Gian Văn Hóa HCM" onerror="this.src='https://placehold.co/150x150/b91c1c/fef08a?text=LOGO'">
+                </div>
+                <div class="brand-text">
+                    <h1>Không Gian Văn Hóa Hồ Chí Minh</h1>
+                    <p></p>
+                </div>
+            </div>
+
+            <nav>
+                <button class="tab-btn" onclick="backToBanner()">Trang Chủ</button>
+                <button class="tab-btn active" onclick="switchTab('gioi-thieu', this)">Giới thiệu</button>
+                <button class="tab-btn" onclick="switchTab('hanh-trinh', this)">Hành trình 30 năm</button>
+                <button class="tab-btn" onclick="switchTab('tu-lieu', this)">Tư liệu</button>
+                <button class="tab-btn" onclick="switchTab('sach', this)">Tủ Sách Điện Tử Hồ Chí Minh</button>
+                <button class="tab-btn" onclick="switchTab('video', this)">Thuyết minh &amp; Video</button>
+                <button class="tab-btn" onclick="switchTab('podcast', this)">Podcast</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- TAB 1: GIỚI THIỆU -->
+            <section id="gioi-thieu" class="panel active">
+                <span class="badge-tag">Di tích Quốc gia đặc biệt</span>
+                <h2 class="panel-title">Bến Nhà Rồng — Nơi Khởi Nguồn Hành Trình Vĩ Đại</h2>
+                <p class="panel-desc">Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh (Số 01 Nguyễn Tất Thành, Phường 12, Quận 4)</p>
+
+                <div class="split-2">
+                    <div>
+                        <p class="text-body">
+                            <strong>Bến Nhà Rồng</strong> được xây dựng từ năm 1862 bên bờ sông Sài Gòn. Tòa nhà mang nét kiến trúc độc đáo với đôi rồng lớn gắn trên nóc mái chầu mặt trăng theo mô-típ <em>"Lưỡng long chầu nguyệt"</em>, tạo nên dấu ấn văn hóa phương Đông giữa lòng đô thị.
+                        </p>
+                        <p class="text-body">
+                            Vào ngày <strong>05/06/1911</strong>, từ bến cảng lịch sử này, người thanh niên yêu nước <strong>Nguyễn Tất Thành</strong> (với tên gọi Văn Ba) đã bước lên con tàu <em>Amiral Latouche-Tréville</em>, bắt đầu cuộc hành trình 30 năm bôn ba tìm đường cứu nước, giành lại độc lập, tự do cho dân tộc Việt Nam.
+                        </p>
+                        <div class="quote-frame">
+                            “Tự do cho đồng bào tôi, độc lập cho Tổ quốc tôi, đấy là tất cả những điều tôi muốn; đấy là tất cả những điều tôi hiểu.”
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="hero-photo-box">
+                            <img src="img/gioithieu.jpg" alt="Toàn cảnh Bến Nhà Rồng bên sông Sài Gòn">
+                            <div class="photo-caption">Di tích Lịch sử Bến Nhà Rồng bên bờ sông Sài Gòn</div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <strong>1862</strong>
+                                <span>Khởi công</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>1911</strong>
+                                <span>Bác ra đi</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>30 Năm</strong>
+                                <span>Tìm đường</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: HÀNH TRÌNH 30 NĂM -->
+            <section id="hanh-trinh" class="panel">
+                <span class="badge-tag">lịch sử 1911 – 1941</span>
+                <h2 class="panel-title">Hành Trình 30 Năm Tìm Đường Cứu Nước</h2>
+                <p class="panel-desc">Chọn từng cột mốc thời gian trên thanh dòng chảy bên dưới để xem chi tiết</p>
+
+                <div class="journey-nav-wrapper">
+                    <div class="journey-track" id="journey-track"></div>
+                </div>
+
+                <div class="journey-stage" id="journey-stage">
+                    <div>
+                        <div class="stage-year-header">
+                            <div class="stage-big-year" id="stage-year">1911</div>
+                            <div class="stage-year-line"></div>
+                        </div>
+
+                        <div class="stage-event-banner" id="stage-title"></div>
+                        <div class="stage-paragraphs" id="stage-text"></div>
+                    </div>
+
+                    <div class="stage-media-card">
+                        <img id="stage-img" src="" alt="Hình ảnh lịch sử">
+                        <div class="stage-media-caption" id="stage-caption"></div>
+                        <div class="stage-media-source" id="stage-source"></div>
+                    </div>
+                </div>
+
+                <div class="stage-controls">
+                    <button class="btn-outline" onclick="changeMilestone(-1)">← Giai đoạn trước</button>
+                    <span id="stage-counter" class="stage-counter-text">Giai đoạn 1 / 11</span>
+                    <button class="btn-red" onclick="changeMilestone(1)">Giai đoạn tiếp theo →</button>
+                </div>
+            </section>
+
+            <!-- TAB 3: TƯ LIỆU -->
+            <section id="tu-lieu" class="panel">
+                <!-- MÀN HÌNH TỔNG QUAN: 2 CHỦ ĐỀ LỚN -->
+                <div id="archive-overview">
+                    <span class="badge-tag">Di sản &amp; Dấu ấn</span>
+                    <h2 class="panel-title">Kho Và Hình Ảnh</h2>
+                    <p class="panel-desc">Chọn một trong hai chủ đề bên dưới để mở không gian triển lãm chuyên sâu</p>
+
+                    <div class="archive-topics-grid">
+                        <!-- Chủ đề 01 -->
+                        <div class="topic-banner-card topic-card-01 active-topic" id="card-topic-01" onclick="openTopic01Showcase()">
+                            <div class="topic-decor-icon">✦</div>
+                            <div>
+                                <div class="topic-eyebrow">CHỦ ĐỀ 01 / KHỞI ĐẦU</div>
+                                <h3 class="topic-main-heading">KHÁT VỌNG CỨU NƯỚC</h3>
+                                <p class="topic-summary">
+                                    về Bến Nhà Rồng và sự kiện ngày 05 tháng 6 năm 1911 — nơi người thanh niên yêu nước Nguyễn Tất Thành rời Tổ quốc tìm đường cứu nước.
+                                </p>
+                            </div>
+                            <div class="topic-footer-tags">
+                                <div class="topic-footer-inline">
+                                    <span>Hình ảnh</span>
+                                    <span>•</span>
+                                    <span>Bài viết Hồ Chí Minh</span>
+                                    <span>•</span>
+                                    <span>Phim tư liệu</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chủ đề 02 -->
+                        <div class="topic-banner-card topic-card-02" id="card-topic-02" onclick="openTopic02Showcase()">
+                            <div class="topic-decor-icon">◎</div>
+                            <div>
+                                <div class="topic-eyebrow">CHỦ ĐỀ 02 / TIẾP NỐI</div>
+                                <h3 class="topic-main-heading">TIẾP NỐI KHÁT VỌNG</h3>
+                                <p class="topic-summary">
+                                    Triển lãm "Bác Hồ với Thiếu nhi" và "Bác Hồ với Miền Nam" tại Không gian Văn hóa Hồ Chí Minh Phường Phú Lâm.
+                                </p>
+                            </div>
+                            <div class="topic-footer-tags">
+                                <div>• Bác Hồ với Thiếu nhi </div>
+                                <div>• Bác Hồ với Miền Nam </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KHÔNG GIAN TRIỂN LÃM CHI TIẾT CHỦ ĐỀ 01: KHÁT VỌNG CỨU NƯỚC -->
+                <div id="topic-01-showcase" class="topic-01-showcase">
+                    <div class="showcase-topbar">
+                        <button class="btn-outline" onclick="closeTopicShowcases()">‹ Tất cả chủ đề</button>
+                        <button class="btn-outline" onclick="openTopic02Showcase()">Chủ đề 2 ›</button>
+                    </div>
+
+                    <div class="showcase-hero-banner">
+                        <div class="showcase-hero-header">
+                            <div class="showcase-pill">CHỦ ĐỀ 01 • KHỞI ĐẦU</div>
+                            <h3>KHÁT VỌNG CỨU NƯỚC</h3>
+                        </div>
+
+                        <div class="quotes-duo-grid">
+                            <div class="quote-portrait-card">
+                                <div class="quote-text-block">
+                                    <blockquote>
+                                        “Tôi muốn đi ra ngoài, xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta...”
+                                    </blockquote>
+                                    <cite>Trần Dân Tiên: Những mẩu chuyện về đời hoạt động của Hồ Chủ tịch, Nxb. Sự thật, Hà Nội, 1975, tr.13-14.</cite>
+                                </div>
+                                <div class="portrait-badge-box" title="Chủ tịch Hồ Chí Minh làm việc">
+                                    <img src="./img/chude01.jpg" alt="Chân dung Bác Hồ">
+                                </div>
+                            </div>
+
+                            <div class="quote-portrait-card">
+                                <div class="portrait-badge-box" title="Chân dung Chủ tịch Hồ Chí Minh">
+                                    <img src="./img/Ho-Chi-Minh.png" alt="Chân dung Bác Hồ">
+                                </div>
+                                <div class="quote-text-block">
+                                    <blockquote>
+                                        “Tự do cho đồng bào tôi, độc lập cho Tổ quốc tôi, đấy là tất cả những điều tôi muốn, đấy là tất cả những điều tôi hiểu”
+                                    </blockquote>
+                                    <cite>Trần Dân Tiên: Những mẩu chuyện về đời hoạt động của Hồ Chủ tịch, Nxb. Sự thật, Hà Nội, 1975, tr.49.</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-toolbar">
+                        <div class="filter-pills">
+                            <button class="filter-pill-btn active" onclick="filterTopic01('all', this)">Tất cả</button>
+                            <button class="filter-pill-btn" onclick="filterTopic01('image', this)">Hình ảnh</button>
+                            <button class="filter-pill-btn" onclick="filterTopic01('article', this)">Bài viết Hồ Chí Minh</button>
+                            <button class="filter-pill-btn" onclick="filterTopic01('film', this)">Phim tư liệu</button>
+                        </div>
+                        <div class="filter-count-label" id="topic01-count-text">10 • Tất cả loại hình</div>
+                    </div>
+
+                    <div class="gallery-block" id="t01-section-image">
+                        <h4 class="section-sub-heading">Hình ảnh</h4>
+                        <div class="carousel-stage">
+                            <button class="carousel-arrow prev" onclick="moveGallerySlide(-1)" title="Ảnh trước">‹</button>
+                            <img id="gallery-main-img" src="" alt="Hình ảnh Bến Nhà Rồng">
+                            <button class="carousel-zoom-btn" onclick="openLightbox()" title="Phóng to hình ảnh">🔍</button>
+                            <button class="carousel-arrow next" onclick="moveGallerySlide(1)" title="Ảnh tiếp theo">›</button>
+
+                            <div class="carousel-caption-bar">
+                                <p id="gallery-main-caption"></p>
+                                <span id="gallery-slide-counter">1 / 3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BÀI VIẾT -->
+                    <div class="gallery-block" id="t01-section-article">
+                        <div class="article-section-header">
+                            <h4 class="section-sub-heading">Bài viết Hồ Chí Minh</h4>
+                            <span class="article-header-line" aria-hidden="true"></span>
+                        </div>
+
+                        <div class="article-carousel-wrapper">
+                            <button
+                                type="button"
+                                class="article-nav-btn article-prev"
+                                aria-label="Bài viết trước"
+                                id="articlePrevBtn"
+                            >
+                                &#8249;
+                            </button>
+
+                            <div id="article-cards-grid" class="article-cards-grid" tabindex="0"></div>
+
+                            <button
+                                type="button"
+                                class="article-nav-btn article-next"
+                                aria-label="Bài viết tiếp theo"
+                                id="articleNextBtn"
+                            >
+                                &#8250;
+                            </button>
+                        </div>
+
+                        <div class="article-scrollbar-track" id="articleScrollbarTrack" aria-hidden="true">
+                            <span class="article-scrollbar-arrow">◀</span>
+                            <div class="article-scrollbar-rail">
+                                <div class="article-scrollbar-thumb" id="articleScrollbarThumb"></div>
+                            </div>
+                            <span class="article-scrollbar-arrow">▶</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-block mb-0" id="t01-section-film">
+                        <h4 class="section-sub-heading">Phim tư liệu</h4>
+                        <div class="split-2">
+                            <div class="heritage-card">
+                                <div class="card-body">
+                                    <h3>🎬 Phim 1</h3>
+                                    <p class="mb-1">Thước phim khắc họa cuộc đời, lý tưởng và hành trình từ năm 1911 ra đi tìm đường cứu nước đến những dấu mốc lớn của dân tộc.</p>
+                                    <div class="video-frame">
+                                        <iframe
+                                            src="https://www.youtube-nocookie.com/embed/TylTPa9ZO0E"
+                                            title="Hồ Chí Minh - Theo dấu chân Người | Phim tài liệu VTV"
+                                            loading="lazy"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            referrerpolicy="strict-origin-when-cross-origin"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="heritage-card">
+                                <div class="card-body">
+                                    <h3>🎞️ Phim 2</h3>
+                                    <p class="mb-1">Khám phá không gian trưng bày hiện vật, về hành trình tìm đường cứu nước (từ năm 1911) và di sản tư tưởng của Chủ tịch Hồ Chí Minh.</p>
+                                    <div class="video-frame">
+                                        <iframe
+                                            src="https://www.youtube.com/embed/yUlTpmz-lls?si=TShGDVNWUPSWwVGe"
+                                            title="Phim Chủ đề 1 - Video 2"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowfullscreen
+                                        ></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KHÔNG GIAN TRIỂN LÃM CHI TIẾT CHỦ ĐỀ 02: TIẾP NỐI KHÁT VỌNG -->
+                <div id="topic-02-showcase" class="topic-02-showcase">
+                    <div class="showcase-topbar">
+                        <button class="btn-outline" onclick="closeTopicShowcases()">‹ Tất cả chủ đề</button>
+                        <button class="btn-outline" onclick="openTopic01Showcase()">Chủ đề 1 ›</button>
+                    </div>
+
+                    <!-- Khối Bút tích & Lời dạy của Bác Hồ -->
+                    <div class="showcase-hero-banner">
+                        <div class="showcase-hero-header">
+                            <div class="showcase-pill">CHỦ ĐỀ 02 • PHƯỜNG PHÚ LÂM</div>
+                            <h3>TIẾP NỐI KHÁT VỌNG</h3>
+                        </div>
+
+                        <div class="manuscript-split">
+                            <!-- Ảnh bút tích sổ vàng bên trái -->
+                            <div class="manuscript-frame">
+                                <img id="t02-manuscript-img" src="./img/buttich.jpg" alt="Bút tích Chủ tịch Hồ Chí Minh năm 1949">
+                                <button class="carousel-zoom-btn" onclick="openCustomLightbox(document.getElementById('t02-manuscript-img').src, 'Bút tích lời ghi ở trang đầu quyển Sổ vàng của Trường Nguyễn Ái Quốc Trung ương, tháng 9-1949.')" title="Phóng to bút tích">🔍</button>
+                                <div class="manuscript-note">
+                                    Bút tích lời ghi ở trang đầu quyển Sổ vàng của Trường Nguyễn Ái Quốc Trung ương (nay là Học viện Chính trị - Hành chính quốc gia Hồ Chí Minh), tháng 9-1949.
+                                </div>
+                            </div>
+
+                            <!-- Lời dạy của Bác & Sứ mệnh tiếp nối bên phải -->
+                            <div class="manuscript-quote-content">
+                                <blockquote class="teaching-poem">
+                                    Học để làm việc<br>
+                                    <span class="indent-1">làm người</span><br>
+                                    <span class="indent-2">làm cán bộ.</span><br>
+                                    Học để phụng sự Đoàn thể,<br>
+                                    <span class="indent-1">“ &nbsp; “ &nbsp; giai cấp và nhân dân</span><br>
+                                    <span class="indent-1">“ &nbsp; “ &nbsp; Tổ quốc và nhân loại.</span>
+                                </blockquote>
+                                <div class="teaching-dots">.........</div>
+                                <cite class="teaching-source">
+                                    Trích: Hồ Chí Minh, Toàn tập, Nxb. Chính trị quốc gia, Hà Nội, 2011, t.6, tr.208.
+                                </cite>
+
+                                <div class="continuation-manifesto">
+                                    Tiếp nối khát vọng độc lập, tự do và tinh thần phụng sự Tổ quốc, <strong>Trung Tâm Cung Ứng Dịch Vụ Công Phường Phú Lâm</strong> không ngừng phát huy truyền thống văn hóa, nâng cao chất lượng phục vụ cộng đồng, góp phần xây dựng Thành phố mang tên Bác ngày càng văn minh, hiện đại, nghĩa tình.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 Nút chuyển phân khu Chủ đề 02 -->
+                    <div class="t02-subtabs-bar">
+                        <button type="button" class="filter-pill-btn active" onclick="switchTopic02Subtab('tradition', this)">
+                            <span>🌸 Bác Hồ với Thiếu Nhi</span>
+                            <span class="subtab-meta">27 ảnh &amp; thơ tư liệu</span>
+                        </button>
+
+                        <button type="button" class="filter-pill-btn" onclick="switchTopic02Subtab('mission', this)">
+                            <span>⭐ Bác Hồ với Miền Nam</span>
+                            <span class="subtab-meta">33 hình ảnh trưng bày</span>
+                        </button>
+                    </div>
+
+                    <!-- PHÂN KHU 1: TRIỂN LÃM 27 ẢNH BÁC HỒ VỚI THIẾU NHI -->
+                    <div id="t02-sub-tradition" class="t02-subpanel">
+                        <div class="kids-gallery-wrapper">
+                            <!-- Tiêu đề chuyên đề -->
+                            <div class="kids-gallery-header">
+                                <span class="kids-badge">CHUYÊN ĐỀ TRIỂN LÃM</span>
+                                <h3 class="kids-main-title">Bác Hồ Với Thiếu Nhi — Muôn Vàn Tình Thân Yêu</h3>
+                                <p class="kids-sub-desc">Những khoảnh khắc lịch sử ấm áp và lời thơ căn dặn thiêng liêng của Chủ tịch Hồ Chí Minh dành cho thế hệ măng non đất nước.</p>
+                            </div>
+
+                            <!-- Khung trình chiếu lớn -->
+                            <div class="kids-stage-card">
+                                <div class="kids-stage-topbar">
+                                    <span id="kids-counter-badge" class="kids-counter-pill">01 / 27</span>
+                                    <div class="kids-stage-tools">
+                                        <button type="button" id="kids-autoplay-btn" class="kids-tool-btn" onclick="toggleKidsSlideshow()">▶ Trình chiếu tự động</button>
+                                        <button type="button" class="kids-tool-btn" onclick="openKidsLightbox()">🔍 Phóng to</button>
+                                    </div>
+                                </div>
+
+                                <div class="kids-stage-viewport">
+                                    <button type="button" class="kids-nav-arrow prev" onclick="moveKidsSlide(-1)" title="Ảnh trước">❮</button>
+                                    <img id="kids-main-img" src="./BacHo_ThieuNhi/1.png" alt="Bác Hồ với thiếu nhi" onclick="openKidsLightbox()">
+                                    <button type="button" class="kids-nav-arrow next" onclick="moveKidsSlide(1)" title="Ảnh tiếp theo">❯</button>
+                                </div>
+
+                                <div class="kids-stage-footer">
+                                    <h4 id="kids-main-title">Bác Hồ cùng các cháu thiếu nhi Thủ đô</h4>
+                                    <p id="kids-main-caption">Trích thơ Bác Hồ gửi thiếu nhi Việt Nam.</p>
+                                </div>
+                            </div>
+
+                            <!-- Lưới danh sách 27 ảnh (Chia 3 trang, mỗi trang 9 ảnh) -->
+                            <div class="kids-grid-section">
+                                <div class="kids-grid-toolbar">
+                                    <strong>Danh mục bộ sưu tập.</strong>
+                                    <span id="kids-page-indicator">Trang 1 / 3</span>
+                                </div>
+
+                                <div id="kids-thumbs-grid" class="kids-thumbs-grid"></div>
+
+                                <!-- Thanh phân trang 1 - 2 - 3 -->
+                                <div id="kids-pagination" class="kids-pagination"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PHÂN KHU 2: TRIỂN LÃM 33 ẢNH BÁC HỒ VỚI MIỀN NAM (BỐ CỤC CHIA ĐÔI) -->
+                    <div id="t02-sub-mission" class="t02-subpanel" style="display: none;">
+                        <div class="south-exhibition-wrapper">
+                            <!-- Header tiêu đề triển lãm -->
+                            <div class="south-exhibition-header">
+                                <span class="kids-badge">CHUYÊN ĐỀ TRIỂN LÃM </span>
+                                <h3 class="kids-main-title">Bác Hồ Với Miền Nam — Miền Nam Với Bác Hồ</h3>
+                                <p class="kids-sub-desc">“Miền Nam luôn ở trong trái tim tôi” — Những khoảnh khắc thiêng liêng khắc ghi tình cảm sâu nặng giữa Bác Hồ kính yêu và đồng bào, chiến sĩ miền Nam ruột thịt.</p>
+                            </div>
+
+                            <!-- Khung triển lãm chia đôi: Trái (Khung tranh 60%) - Phải (Bảng thuyết minh & chọn ảnh 40%) -->
+                            <div class="south-split-board">
+                                <!-- CỘT TRÁI: KHUNG TRANH TRƯNG BÀY -->
+                                <div class="south-art-frame-box">
+                                    <div class="south-art-matting">
+                                        <button type="button" class="south-float-arrow prev" onclick="moveSouthSlide(-1)" title="Tư liệu trước">❮</button>
+                                        <img id="south-main-img" src="./BacHo_MienNam/1.png" alt="Bác Hồ với Miền Nam" onclick="openSouthLightbox()">
+                                        <button type="button" class="south-float-arrow next" onclick="moveSouthSlide(1)" title="Tư liệu tiếp theo">❯</button>
+                                        <button type="button" class="south-zoom-pill" onclick="openSouthLightbox()">🔍 Phóng to</button>
+                                    </div>
+                                    <div class="south-frame-plaques">
+                                        <span id="south-counter-badge" class="south-plaque-index">TƯ LIỆU 01 / 33</span>
+                                        <span class="south-plaque-hint">Bấm vào ảnh để xem toàn màn hình</span>
+                                    </div>
+                                </div>
+
+                                <!-- CỘT PHẢI: THUYẾT MINH & BẢNG CHỌN NHANH -->
+                                <div class="south-curator-panel">
+                                    <div class="south-curator-story">
+                                        <div class="south-curator-label">📜 THÔNG TIN TƯ LIỆU</div>
+                                        <h4 id="south-main-title">Bác Hồ với Miền Nam — Tư liệu 01</h4>
+                                        <p id="south-main-caption">Tình cảm thiêng liêng của Chủ tịch Hồ Chí Minh dành cho đồng bào, chiến sĩ miền Nam ruột thịt.</p>
+
+                                        <div class="south-curator-controls">
+                                            <button type="button" class="kids-tool-btn" onclick="moveSouthSlide(-1)">← Trước</button>
+                                            <button type="button" id="south-autoplay-btn" class="kids-tool-btn" onclick="toggleSouthSlideshow()">▶ Trình chiếu</button>
+                                            <button type="button" class="kids-tool-btn" onclick="moveSouthSlide(1)">Sau →</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Khu vực chọn nhanh 9 ảnh / trang ngay bên phải -->
+                                    <div class="south-selector-box">
+                                        <div class="south-selector-header">
+                                            <span>Danh mục trưng bày</span>
+                                            <span id="south-page-indicator">Trang 1 / 4</span>
+                                        </div>
+                                        <div id="south-thumbs-grid" class="south-mini-grid"></div>
+                                        <div id="south-pagination" class="south-mini-pagination"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: TỦ SÁCH ĐIỆN TỬ HỒ CHÍ MINH -->
+            <section id="sach" class="panel">
+                <span class="badge-tag">Thư Viện Số Di Sản</span>
+                <h2 class="panel-title">Tủ Sách Điện Tử Hồ Chí Minh</h2>
+                <p class="panel-desc">Không gian đọc trực tuyến các tác phẩm kinh điển của Chủ tịch Hồ Chí Minh và những ấn phẩm giá trị viết về Người</p>
+
+                <!-- Banner Ảnh Tủ Sách Điện Tử -->
+                <div class="ebook-hero-image-banner">
+                    <img src="img/bannertusach.png" alt="Tủ Sách Điện Tử Hồ Chí Minh">
+                </div>
+
+                <!-- Thanh Lọc Sách (Chia 3 nhóm chuyên đề) -->
+                <div class="ebook-toolbar">
+                    <div class="filter-pills" id="ebook-filter-pills">
+                        <button class="filter-pill-btn active" onclick="filterEbooks('all', this)">Tất cả</button>
+                        <button class="filter-pill-btn" onclick="filterEbooks('tac-pham-cua-hcm', this)">Tác phẩm của Hồ Chí Minh</button>
+                        <button class="filter-pill-btn" onclick="filterEbooks('tac-pham-ve-hcm', this)">Tác phẩm về Hồ Chí Minh</button>
+                        <button class="filter-pill-btn" onclick="filterEbooks('bai-bao-ve-hcm', this)">Những bài báo về Hồ Chí Minh</button>
+                    </div>
+                </div>
+
+                <!-- Kệ Sách Lưới -->
+                <div id="ebook-shelf-grid" class="ebook-shelf-grid"></div>
+            </section>
+
+            <!-- TAB 5: THUYẾT MINH & VIDEO -->
+            <section id="video" class="panel" style="text-align: center;">
+                <span class="badge-tag">đa phương tiện</span>
+                <h2 class="panel-title">Thuyết Minh &amp; Video Lịch Sử Bến Nhà Rồng</h2>
+                <p class="panel-desc">Trải nghiệm nghe thuyết minh tự động và xem phim về hành trình tìm đường cứu nước</p>
+
+                <div class="video-frame" style="max-width: 780px; width: 100%; margin: 24px auto 0;">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/Jg1Qgyan1Aw"
+                        title="Bến Nhà Rồng, những năm tháng lịch sử trên vùng đất Sài Gòn"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+            <!-- TAB 6: PODCAST -->
+            <section id="podcast" class="panel">
+                <span class="badge-tag">Kênh Phát Thanh Văn Hóa</span>
+                <h2 class="panel-title">Podcast — Giai Điệu &amp; Chuyện Kể Về Bác</h2>
+                <p class="panel-desc">Lắng nghe các số phát thanh chuyên đề kể chuyện lịch sử Bến Nhà Rồng, những mẩu chuyện bình dị về đạo đức, phong cách Hồ Chí Minh.</p>
+
+                <!-- Trình phát Podcast chính -->
+                <div class="podcast-player-card">
+                    <div class="podcast-disc-box" id="podcast-disc">
+                        <img src="img/logo.jpg" alt="Podcast Không gian Văn hóa Hồ Chí Minh" onerror="this.src='https://placehold.co/220x220/b91c1c/fef08a?text=PODCAST'">
+                        <div class="disc-center-dot"></div>
+                    </div>
+
+                    <div class="podcast-player-info">
+                        <span class="podcast-ep-badge" id="pod-ep-badge">SỐ 01 • CHUYÊN ĐỀ LỊCH SỬ</span>
+                        <h3 id="pod-current-title">Dấu Chân Người Thanh Niên Yêu Nước Tại Bến Nhà Rồng Năm 1911</h3>
+                        <p id="pod-current-desc" class="podcast-ep-summary">Hồi ức về ngày 05/06/1911 trên con tàu Amiral Latouche-Tréville và khát vọng tìm đường cứu nước của người thanh niên Nguyễn Tất Thành.</p>
+
+                        <!-- Thanh tiến trình phát -->
+                        <div class="podcast-progress-wrap">
+                            <input type="range" id="pod-progress" min="0" max="100" value="0" oninput="seekPodcast(this.value)">
+                            <div class="podcast-time-row">
+                                <span id="pod-time-current">00:00</span>
+                                <span id="pod-time-total">04:35</span>
+                            </div>
+                        </div>
+
+                        <!-- Nút điều khiển -->
+                        <div class="podcast-controls">
+                            <button class="btn-outline" onclick="prevPodcast()">⏮ Số trước</button>
+                            <button class="btn-red" id="pod-play-btn" onclick="togglePodcastPlay()">▶ Nghe Podcast</button>
+                            <button class="btn-outline" onclick="nextPodcast()">Số tiếp ⏭</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danh sách các tập Podcast (Chia trang: 6 tập/trang) -->
+                <div class="podcast-list-section mt-1">
+                    <div class="podcast-list-header">
+                        <h3 class="section-sub-heading mb-0">Danh Sách Các Số Phát Thanh</h3>
+                        <span class="podcast-page-indicator" id="podcast-page-info">Trang 1 / 5 (29 số)</span>
+                    </div>
+
+                    <div id="podcast-list-grid" class="podcast-episodes-grid"></div>
+                    <div id="podcast-pagination" class="podcast-pagination"></div>
+                </div>
+
+                <audio id="podcast-audio-engine" preload="metadata"></audio>
+            </section>
+        </main>
+    </div>
+
+    <!-- Lightbox phóng to hình ảnh -->
+    <div class="lightbox-overlay" id="image-lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-inner" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Phóng to tư liệu">
+            <p id="lightbox-caption"></p>
+            <button class="btn-red mt-1" onclick="document.getElementById('image-lightbox').classList.remove('open')">Đóng ảnh phóng to</button>
+        </div>
+    </div>
+
+    <script src="TTvanhoaQ6.js"></script>
+</body>
+</html>
