@@ -1167,6 +1167,12 @@ const podcastEpisodes = [
         title: "Lời Bác dạy luôn chỉ dẫn hành động cho tôi",
         summary: "Suốt cuộc đời hoạt động cách mạng, Chủ tịch Hồ Chí Minh luôn dành sự quan tâm sâu sắc và tình cảm đặc biệt cho các cựu chiến binh, thanh niên xung phong Việt Nam - những con người đã không tiếc tuổi xuân, sẵn sàng hy sinh vì độc lập, tự do của dân tộc. Hướng về ngày 6/12 – Ngày truyền thống Cựu chiến binh Việt Nam, chúng ta cùng trân trọng những ký ức, những câu chuyện và phẩm chất tốt đẹp của các thế hệ người lính.",
         audioUrl: "./audio/Tập-29_-Lời-Bác-dạy-luôn-chỉ-dẫn-hành-động-cho-tôi-Theo-dấu-chân-Người.mp3",
+    },
+    {
+        badge: "SỐ 30",
+        title: "Theo dấu chân Người",
+        summary: "Từ chỉ dẫn của Chủ tịch Hồ Chí Minh về công tác cán bộ đến cuộc cách mạng tinh gọn bộ máy Nhà nước hiện nay",
+        audioUrl: "./audio/so30_.mp3",
     }
 ];
 
