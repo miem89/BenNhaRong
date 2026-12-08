@@ -1332,7 +1332,21 @@ main {
     font-style: italic;
 }
 
+.manuscript-quote-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 24px 32px;
+}
 
+.teaching-poem {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1rem;
+    text-align: left;
+    font-family: 'Lora', 'Times New Roman', Times, serif;
     font-size: clamp(1.6rem, 2.6vw, 2.17rem); /* Tăng cỡ chữ to và đầy đặn hơn */
     font-style: italic;
     font-weight: 700;
