@@ -640,6 +640,35 @@
             <button type="button" class="btn-red mt-1" onclick="document.getElementById('image-lightbox').classList.remove('open')">Đóng ảnh phóng to</button>
         </div>
     </div>
+    <!-- =========================================================
+     THANH PHÁT NHẠC NỀN NỔI (2 CA KHÚC)
+     ========================================================= -->
+<div id="bg-music-widget" class="bg-music-widget" aria-label="Trình phát nhạc nền">
+    <button type="button" class="music-min-toggle" id="music-min-btn" onclick="toggleMusicMinimize()" title="Thu gọn / Mở rộng">
+        −
+    </button>
+
+    <div class="music-disc-mini" id="bg-music-disc">
+        <span>🎵</span>
+    </div>
+
+    <div class="music-info-col">
+        <div class="music-track-pills">
+            <button type="button" class="track-pill active" id="track-pill-0" onclick="selectBgTrack(0)">Bài 1</button>
+            <button type="button" class="track-pill" id="track-pill-1" onclick="selectBgTrack(1)">Bài 2</button>
+        </div>
+        <div class="music-title-marquee">
+            <strong id="bg-music-title">Học Bác Từ Những Điều Giản Đơn</strong>
+            <span id="bg-music-artist">ST: Lê Anh Tú / BD: Su Phương Uyên - Minh Hiếu</span>
+        </div>
+    </div>
+
+    <button type="button" class="music-play-btn" id="bg-music-play-btn" onclick="toggleBgMusic()" title="Phát / Tạm dừng">
+        ▶
+    </button>
+
+    <audio id="bg-music-audio" preload="metadata"></audio>
+</div>
 
     <script src="TTvanhoaQ6.js"></script>
 </body>
