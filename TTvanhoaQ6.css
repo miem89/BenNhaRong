@@ -3865,3 +3865,165 @@ main {
         gap: 5px;
     }
 }
+/* ========================================================
+13. THANH PHÁT NHẠC NỀN NỔI GÓC DƯỚI MÀN HÌNH
+   ======================================================== */
+.bg-music-widget {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%);
+    border: 2px solid #f59e0b;
+    border-left: 5px solid var(--red-primary);
+    border-radius: 999px;
+    padding: 8px 14px 8px 10px;
+    box-shadow: 0 12px 30px rgba(136, 19, 19, 0.25);
+    max-width: 340px;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.music-min-toggle {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #f59e0b;
+    background: var(--red-dark);
+    color: #fef08a;
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.music-disc-mini {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #dc2626 0%, #7f1d1d 70%, #450a0a 100%);
+    border: 2.5px solid #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 10px rgba(185, 28, 28, 0.28);
+    animation: spinDisc 10s linear infinite;
+    animation-play-state: paused;
+}
+
+.music-disc-mini.playing {
+    animation-play-state: running;
+}
+
+.music-info-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.music-track-pills {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 3px;
+}
+
+.track-pill {
+    background: #ffffff;
+    border: 1px solid rgba(217, 119, 6, 0.45);
+    color: var(--red-dark);
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.track-pill.active {
+    background: var(--red-primary);
+    color: #fffbeb;
+    border-color: var(--red-primary);
+}
+
+.music-title-marquee {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.music-title-marquee strong {
+    font-family: 'Lora', 'Times New Roman', serif;
+    font-size: 0.86rem;
+    color: var(--red-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.music-title-marquee span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.music-play-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #f59e0b;
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #fffbeb;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.music-play-btn:hover {
+    transform: scale(1.07);
+}
+
+/* Trạng thái thu gọn chỉ còn đĩa nhạc */
+.bg-music-widget.minimized {
+    padding: 6px;
+    gap: 0;
+    border-left-width: 2px;
+}
+
+.bg-music-widget.minimized .music-info-col,
+.bg-music-widget.minimized .music-play-btn {
+    display: none;
+}
+
+.bg-music-widget.minimized .music-disc-mini {
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .bg-music-widget {
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        max-width: calc(100vw - 24px);
+        padding: 7px 12px 7px 9px;
+        gap: 9px;
+    }
+}
