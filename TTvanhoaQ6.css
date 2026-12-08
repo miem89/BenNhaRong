@@ -1347,10 +1347,10 @@ main {
     margin: 0 auto 1rem;
     text-align: left;
     font-family: 'Lora', 'Times New Roman', Times, serif;
-    font-size: clamp(1.9rem, 3.1vw, 2.6rem); /* Tăng cỡ chữ to và đầy đặn hơn */
+    font-size: clamp(1.6rem, 2.6vw, 2.17rem); /* Tăng cỡ chữ to và đầy đặn hơn */
     font-style: italic;
     font-weight: 700;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--red-dark);
 }
 .teaching-poem .indent-1 {
