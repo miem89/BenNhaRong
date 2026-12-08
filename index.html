@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Không Gian Văn Hóa Hồ Chí Minh — Bến Nhà Rồng</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
                 <p class="hero-short-desc">
                     Từ bến cảng lịch sử bên dòng sông Sài Gòn ngày 05/06/1911, người thanh niên yêu nước Nguyễn Tất Thành đã ra đi tìm con đường giải phóng dân tộc, mở ra trang sử vàng chói lọi cho đất nước Việt Nam.
                 </p>
-                <button class="btn-explore" onclick="enterMuseum()">
+                <button type="button" class="btn-explore" onclick="enterMuseum()">
                     <span>Khám Phá Ngay</span>
                     <span class="arrow-icon">→</span>
                 </button>
@@ -82,14 +82,26 @@
                 </div>
             </div>
 
-            <nav>
-                <button class="tab-btn" onclick="backToBanner()">Trang Chủ</button>
-                <button class="tab-btn active" onclick="switchTab('gioi-thieu', this)">Giới thiệu</button>
-                <button class="tab-btn" onclick="switchTab('hanh-trinh', this)">Hành trình 30 năm</button>
-                <button class="tab-btn" onclick="switchTab('tu-lieu', this)">Tư liệu</button>
-                <button class="tab-btn" onclick="switchTab('sach', this)">Tủ Sách Điện Tử Hồ Chí Minh</button>
-                <button class="tab-btn" onclick="switchTab('video', this)">Thuyết minh &amp; Video</button>
-                <button class="tab-btn" onclick="switchTab('podcast', this)">Podcast</button>
+            <button
+                type="button"
+                id="mobile-menu-toggle"
+                class="mobile-menu-toggle"
+                aria-label="Mở hoặc đóng menu điều hướng"
+                aria-expanded="false"
+                aria-controls="main-nav"
+                onclick="toggleMobileNav()"
+            >
+                ☰
+            </button>
+
+            <nav id="main-nav">
+                <button type="button" class="tab-btn" onclick="backToBanner()">Trang Chủ</button>
+                <button type="button" class="tab-btn active" onclick="switchTab('gioi-thieu', this)">Giới thiệu</button>
+                <button type="button" class="tab-btn" onclick="switchTab('hanh-trinh', this)">Hành trình 30 năm</button>
+                <button type="button" class="tab-btn" onclick="switchTab('tu-lieu', this)">Tư liệu</button>
+                <button type="button" class="tab-btn" onclick="switchTab('sach', this)">Tủ Sách Điện Tử Hồ Chí Minh</button>
+                <button type="button" class="tab-btn" onclick="switchTab('video', this)">Thuyết minh &amp; Video</button>
+                <button type="button" class="tab-btn" onclick="switchTab('podcast', this)">Podcast</button>
             </nav>
         </header>
 
@@ -166,9 +178,9 @@
                 </div>
 
                 <div class="stage-controls">
-                    <button class="btn-outline" onclick="changeMilestone(-1)">← Giai đoạn trước</button>
+                    <button type="button" class="btn-outline" onclick="changeMilestone(-1)">← Giai đoạn trước</button>
                     <span id="stage-counter" class="stage-counter-text">Giai đoạn 1 / 11</span>
-                    <button class="btn-red" onclick="changeMilestone(1)">Giai đoạn tiếp theo →</button>
+                    <button type="button" class="btn-red" onclick="changeMilestone(1)">Giai đoạn tiếp theo →</button>
                 </div>
             </section>
 
@@ -223,8 +235,8 @@
                 <!-- KHÔNG GIAN TRIỂN LÃM CHI TIẾT CHỦ ĐỀ 01: KHÁT VỌNG CỨU NƯỚC -->
                 <div id="topic-01-showcase" class="topic-01-showcase">
                     <div class="showcase-topbar">
-                        <button class="btn-outline" onclick="closeTopicShowcases()">‹ Tất cả chủ đề</button>
-                        <button class="btn-outline" onclick="openTopic02Showcase()">Chủ đề 2 ›</button>
+                        <button type="button" class="btn-outline" onclick="closeTopicShowcases()">‹ Tất cả chủ đề</button>
+                        <button type="button" class="btn-outline" onclick="openTopic02Showcase()">Chủ đề 2 ›</button>
                     </div>
 
                     <div class="showcase-hero-banner">
@@ -262,10 +274,10 @@
 
                     <div class="filter-toolbar">
                         <div class="filter-pills">
-                            <button class="filter-pill-btn active" onclick="filterTopic01('all', this)">Tất cả</button>
-                            <button class="filter-pill-btn" onclick="filterTopic01('image', this)">Hình ảnh</button>
-                            <button class="filter-pill-btn" onclick="filterTopic01('article', this)">Bài viết Hồ Chí Minh</button>
-                            <button class="filter-pill-btn" onclick="filterTopic01('film', this)">Phim tư liệu</button>
+                            <button type="button" class="filter-pill-btn active" onclick="filterTopic01('all', this)">Tất cả</button>
+                            <button type="button" class="filter-pill-btn" onclick="filterTopic01('image', this)">Hình ảnh</button>
+                            <button type="button" class="filter-pill-btn" onclick="filterTopic01('article', this)">Bài viết Hồ Chí Minh</button>
+                            <button type="button" class="filter-pill-btn" onclick="filterTopic01('film', this)">Phim tư liệu</button>
                         </div>
                         <div class="filter-count-label" id="topic01-count-text">10 • Tất cả loại hình</div>
                     </div>
@@ -273,10 +285,10 @@
                     <div class="gallery-block" id="t01-section-image">
                         <h4 class="section-sub-heading">Hình ảnh</h4>
                         <div class="carousel-stage">
-                            <button class="carousel-arrow prev" onclick="moveGallerySlide(-1)" title="Ảnh trước">‹</button>
+                            <button type="button" class="carousel-arrow prev" onclick="moveGallerySlide(-1)" title="Ảnh trước">‹</button>
                             <img id="gallery-main-img" src="" alt="Hình ảnh Bến Nhà Rồng">
-                            <button class="carousel-zoom-btn" onclick="openLightbox()" title="Phóng to hình ảnh">🔍</button>
-                            <button class="carousel-arrow next" onclick="moveGallerySlide(1)" title="Ảnh tiếp theo">›</button>
+                            <button type="button" class="carousel-zoom-btn" onclick="openLightbox()" title="Phóng to hình ảnh">🔍</button>
+                            <button type="button" class="carousel-arrow next" onclick="moveGallerySlide(1)" title="Ảnh tiếp theo">›</button>
 
                             <div class="carousel-caption-bar">
                                 <p id="gallery-main-caption"></p>
@@ -332,7 +344,7 @@
                                     <p class="mb-1">Thước phim khắc họa cuộc đời, lý tưởng và hành trình từ năm 1911 ra đi tìm đường cứu nước đến những dấu mốc lớn của dân tộc.</p>
                                     <div class="video-frame">
                                         <iframe
-                                            src="https://www.youtube-nocookie.com/embed/TylTPa9ZO0E"
+                                            src="https://www.youtube-nocookie.com/embed/TylTPa9ZO0E?playsinline=1"
                                             title="Hồ Chí Minh - Theo dấu chân Người | Phim tài liệu VTV"
                                             loading="lazy"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -349,9 +361,11 @@
                                     <p class="mb-1">Khám phá không gian trưng bày hiện vật, về hành trình tìm đường cứu nước (từ năm 1911) và di sản tư tưởng của Chủ tịch Hồ Chí Minh.</p>
                                     <div class="video-frame">
                                         <iframe
-                                            src="https://www.youtube.com/embed/yUlTpmz-lls?si=TShGDVNWUPSWwVGe"
+                                            src="https://www.youtube.com/embed/yUlTpmz-lls?si=TShGDVNWUPSWwVGe&playsinline=1"
                                             title="Phim Chủ đề 1 - Video 2"
+                                            loading="lazy"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            referrerpolicy="strict-origin-when-cross-origin"
                                             allowfullscreen
                                         ></iframe>
                                     </div>
@@ -364,8 +378,8 @@
                 <!-- KHÔNG GIAN TRIỂN LÃM CHI TIẾT CHỦ ĐỀ 02: TIẾP NỐI KHÁT VỌNG -->
                 <div id="topic-02-showcase" class="topic-02-showcase">
                     <div class="showcase-topbar">
-                        <button class="btn-outline" onclick="closeTopicShowcases()">‹ Tất cả chủ đề</button>
-                        <button class="btn-outline" onclick="openTopic01Showcase()">Chủ đề 1 ›</button>
+                        <button type="button" class="btn-outline" onclick="closeTopicShowcases()">‹ Tất cả chủ đề</button>
+                        <button type="button" class="btn-outline" onclick="openTopic01Showcase()">Chủ đề 1 ›</button>
                     </div>
 
                     <!-- Khối Bút tích & Lời dạy của Bác Hồ -->
@@ -379,7 +393,7 @@
                             <!-- Ảnh bút tích sổ vàng bên trái -->
                             <div class="manuscript-frame">
                                 <img id="t02-manuscript-img" src="./img/buttich.jpg" alt="Bút tích Chủ tịch Hồ Chí Minh năm 1949">
-                                <button class="carousel-zoom-btn" onclick="openCustomLightbox(document.getElementById('t02-manuscript-img').src, 'Bút tích lời ghi ở trang đầu quyển Sổ vàng của Trường Nguyễn Ái Quốc Trung ương, tháng 9-1949.')" title="Phóng to bút tích">🔍</button>
+                                <button type="button" class="carousel-zoom-btn" onclick="openCustomLightbox(document.getElementById('t02-manuscript-img').src, 'Bút tích lời ghi ở trang đầu quyển Sổ vàng của Trường Nguyễn Ái Quốc Trung ương, tháng 9-1949.')" title="Phóng to bút tích">🔍</button>
                                 <div class="manuscript-note">
                                     Bút tích lời ghi ở trang đầu quyển Sổ vàng của Trường Nguyễn Ái Quốc Trung ương (nay là Học viện Chính trị - Hành chính quốc gia Hồ Chí Minh), tháng 9-1949.
                                 </div>
@@ -489,7 +503,7 @@
                                     </div>
                                     <div class="south-frame-plaques">
                                         <span id="south-counter-badge" class="south-plaque-index">TƯ LIỆU 01 / 33</span>
-                                        <span class="south-plaque-hint">Bấm vào ảnh để xem toàn màn hình</span>
+                                        <span class="south-plaque-hint">Chạm hoặc bấm vào ảnh để xem toàn màn hình</span>
                                     </div>
                                 </div>
 
@@ -537,10 +551,10 @@
                 <!-- Thanh Lọc Sách (Chia 3 nhóm chuyên đề) -->
                 <div class="ebook-toolbar">
                     <div class="filter-pills" id="ebook-filter-pills">
-                        <button class="filter-pill-btn active" onclick="filterEbooks('all', this)">Tất cả</button>
-                        <button class="filter-pill-btn" onclick="filterEbooks('tac-pham-cua-hcm', this)">Tác phẩm của Hồ Chí Minh</button>
-                        <button class="filter-pill-btn" onclick="filterEbooks('tac-pham-ve-hcm', this)">Tác phẩm về Hồ Chí Minh</button>
-                        <button class="filter-pill-btn" onclick="filterEbooks('bai-bao-ve-hcm', this)">Những bài báo về Hồ Chí Minh</button>
+                        <button type="button" class="filter-pill-btn active" onclick="filterEbooks('all', this)">Tất cả</button>
+                        <button type="button" class="filter-pill-btn" onclick="filterEbooks('tac-pham-cua-hcm', this)">Tác phẩm của Hồ Chí Minh</button>
+                        <button type="button" class="filter-pill-btn" onclick="filterEbooks('tac-pham-ve-hcm', this)">Tác phẩm về Hồ Chí Minh</button>
+                        <button type="button" class="filter-pill-btn" onclick="filterEbooks('bai-bao-ve-hcm', this)">Những bài báo về Hồ Chí Minh</button>
                     </div>
                 </div>
 
@@ -556,7 +570,7 @@
 
                 <div class="video-frame" style="max-width: 780px; width: 100%; margin: 24px auto 0;">
                     <iframe
-                        src="https://www.youtube-nocookie.com/embed/Jg1Qgyan1Aw"
+                        src="https://www.youtube-nocookie.com/embed/Jg1Qgyan1Aw?playsinline=1"
                         title="Bến Nhà Rồng, những năm tháng lịch sử trên vùng đất Sài Gòn"
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -586,7 +600,7 @@
 
                         <!-- Thanh tiến trình phát -->
                         <div class="podcast-progress-wrap">
-                            <input type="range" id="pod-progress" min="0" max="100" value="0" oninput="seekPodcast(this.value)">
+                            <input type="range" id="pod-progress" min="0" max="100" value="0" aria-label="Tiến trình phát Podcast" oninput="seekPodcast(this.value)">
                             <div class="podcast-time-row">
                                 <span id="pod-time-current">00:00</span>
                                 <span id="pod-time-total">04:35</span>
@@ -595,9 +609,9 @@
 
                         <!-- Nút điều khiển -->
                         <div class="podcast-controls">
-                            <button class="btn-outline" onclick="prevPodcast()">⏮ Số trước</button>
-                            <button class="btn-red" id="pod-play-btn" onclick="togglePodcastPlay()">▶ Nghe Podcast</button>
-                            <button class="btn-outline" onclick="nextPodcast()">Số tiếp ⏭</button>
+                            <button type="button" class="btn-outline" onclick="prevPodcast()">⏮ Số trước</button>
+                            <button type="button" class="btn-red" id="pod-play-btn" onclick="togglePodcastPlay()">▶ Nghe Podcast</button>
+                            <button type="button" class="btn-outline" onclick="nextPodcast()">Số tiếp ⏭</button>
                         </div>
                     </div>
                 </div>
@@ -606,7 +620,7 @@
                 <div class="podcast-list-section mt-1">
                     <div class="podcast-list-header">
                         <h3 class="section-sub-heading mb-0">Danh Sách Các Số Phát Thanh</h3>
-                        <span class="podcast-page-indicator" id="podcast-page-info">Trang 1 / 5 (29 số)</span>
+                        <span class="podcast-page-indicator" id="podcast-page-info">Trang 1 / 5 (30 số)</span>
                     </div>
 
                     <div id="podcast-list-grid" class="podcast-episodes-grid"></div>
@@ -623,7 +637,7 @@
         <div class="lightbox-inner" onclick="event.stopPropagation()">
             <img id="lightbox-img" src="" alt="Phóng to tư liệu">
             <p id="lightbox-caption"></p>
-            <button class="btn-red mt-1" onclick="document.getElementById('image-lightbox').classList.remove('open')">Đóng ảnh phóng to</button>
+            <button type="button" class="btn-red mt-1" onclick="document.getElementById('image-lightbox').classList.remove('open')">Đóng ảnh phóng to</button>
         </div>
     </div>
 
