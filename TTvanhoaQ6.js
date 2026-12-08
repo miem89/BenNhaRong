@@ -1769,3 +1769,122 @@ function renderTopic01Articles() {
     }, { passive: true });
     drawPage();
 }
+// ========================================================
+// 9. TRÌNH PHÁT NHẠC NỀN NỔI (2 BÀI HÁT)
+// ========================================================
+const BG_MUSIC_PLAYLIST = [
+    {
+        title: "Học Bác Từ Những Điều Giản ĐơnBài ca Hồ Chí Minh",
+        artist: "Sáng tác:  Lê Anh Tú",
+        src: "./audio/bai1.mp3" // Đổi thành đường dẫn file nhạc 1 của bạn
+    },
+    {
+        title: "LỜI BÁC TRONG TIM TA",
+        artist: "Sáng tác: Lê Anh Tú",
+        src: "./audio/bai2.mp3" // Đổi thành đường dẫn file nhạc 2 của bạn
+    }
+];
+
+let currentBgTrackIndex = 0;
+
+function initBgMusicPlayer() {
+    const audio = document.getElementById('bg-music-audio');
+    const disc = document.getElementById('bg-music-disc');
+    if (!audio) return;
+
+    loadBgTrack(0, false);
+
+    // Tự động chuyển sang bài tiếp theo khi hết bài
+    audio.addEventListener('ended', () => {
+        const nextIndex = (currentBgTrackIndex + 1) % BG_MUSIC_PLAYLIST.length;
+        loadBgTrack(nextIndex, true);
+    });
+
+    // Bấm vào đĩa nhạc khi đang thu gọn sẽ mở rộng lại
+    if (disc) {
+        disc.addEventListener('click', () => {
+            const widget = document.getElementById('bg-music-widget');
+            if (widget && widget.classList.contains('minimized')) {
+                toggleMusicMinimize();
+            }
+        });
+    }
+
+    // Tự động tắt nhạc nền nếu người dùng bấm phát Podcast hoặc thẻ <audio> khác
+    document.addEventListener('play', (e) => {
+        if (e.target && e.target.tagName === 'AUDIO' && e.target.id !== 'bg-music-audio') {
+            pauseBgMusic();
+        }
+    }, true);
+}
+
+function loadBgTrack(index, autoPlay) {
+    const audio = document.getElementById('bg-music-audio');
+    const titleEl = document.getElementById('bg-music-title');
+    const artistEl = document.getElementById('bg-music-artist');
+    if (!audio || !BG_MUSIC_PLAYLIST[index]) return;
+
+    currentBgTrackIndex = index;
+    const track = BG_MUSIC_PLAYLIST[index];
+
+    audio.src = encodeURI(track.src);
+    if (titleEl) titleEl.textContent = track.title;
+    if (artistEl) artistEl.textContent = track.artist;
+
+    document.querySelectorAll('.track-pill').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+    });
+
+    if (autoPlay) {
+        playBgMusic();
+    } else {
+        updateBgMusicUI(false);
+    }
+}
+
+function selectBgTrack(index) {
+    loadBgTrack(index, true);
+}
+
+function playBgMusic() {
+    const audio = document.getElementById('bg-music-audio');
+    if (!audio) return;
+    audio.play().then(() => {
+        updateBgMusicUI(true);
+    }).catch(() => {
+        updateBgMusicUI(false);
+    });
+}
+
+function pauseBgMusic() {
+    const audio = document.getElementById('bg-music-audio');
+    if (!audio) return;
+    audio.pause();
+    updateBgMusicUI(false);
+}
+
+function toggleBgMusic() {
+    const audio = document.getElementById('bg-music-audio');
+    if (!audio) return;
+    if (audio.paused) {
+        playBgMusic();
+    } else {
+        pauseBgMusic();
+    }
+}
+
+function updateBgMusicUI(isPlaying) {
+    const playBtn = document.getElementById('bg-music-play-btn');
+    const disc = document.getElementById('bg-music-disc');
+    if (playBtn) playBtn.textContent = isPlaying ? '⏸' : '▶';
+    if (disc) disc.classList.toggle('playing', isPlaying);
+}
+
+function toggleMusicMinimize() {
+    const widget = document.getElementById('bg-music-widget');
+    const minBtn = document.getElementById('music-min-btn');
+    if (!widget || !minBtn) return;
+
+    const isMinimized = widget.classList.toggle('minimized');
+    minBtn.textContent = isMinimized ? '+' : '−';
+}
